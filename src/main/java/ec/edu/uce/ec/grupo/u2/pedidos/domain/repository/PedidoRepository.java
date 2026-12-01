@@ -28,4 +28,9 @@ public interface PedidoRepository {
 
     // Delete
     public void delete(Integer id);
+
+    public Optional<Pedido> readByNumberNamed(String numero);
+
+    public Optional<Pedido> readByProductoNamed(String producto);
+
 }

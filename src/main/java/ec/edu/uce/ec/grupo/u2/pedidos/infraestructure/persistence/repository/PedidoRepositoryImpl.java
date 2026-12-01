@@ -6,8 +6,10 @@ import java.util.Optional;
 import ec.edu.uce.ec.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.ec.grupo.u2.pedidos.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Typed;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
@@ -53,13 +55,25 @@ public class PedidoRepositoryImpl implements PedidoRepository {
        
     }
 
-    @Override
+    /*@Override
     public Optional<Pedido> readByNumberNative(String numero) {
         Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM pedidos p WHERE p.pedd_numero = :numero",Pedido.class);
         myQuery.setParameter("numero", numero);
         Pedido pedido = (Pedido) myQuery.getSingleResult();
         return Optional.ofNullable(pedido);
 
+    }*/
+
+    @Override
+    public Optional<Pedido> readByNumberNative(String numero) {
+    Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM pedidos p WHERE p.pedd_numero = :numero", Pedido.class);
+    myQuery.setParameter("numero", numero);
+    try {
+        Pedido pedido = (Pedido) myQuery.getSingleResult();
+        return Optional.of(pedido);
+    } catch (NoResultException e) {
+        return Optional.empty();
+    }
     }
    
 
@@ -70,6 +84,28 @@ public class PedidoRepositoryImpl implements PedidoRepository {
                 Pedido.class);
         return myQuery.getResultList();
       
+    }//
+
+    @Override
+    public Optional<Pedido> readByNumberNamed(String numero) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
+        miQuery.setParameter("numero", numero);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()){
+            pedido = miQuery.getResultList().get(0);
+        }   
+        return Optional.ofNullable(pedido);
+    }
+
+    @Override
+    public Optional<Pedido> readByProductoNamed(String producto) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProducto", Pedido.class);
+        miQuery.setParameter("producto", producto);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()){
+            pedido = miQuery.getResultList().get(0);
+        }   
+        return Optional.ofNullable(pedido);
     }
 
 }
