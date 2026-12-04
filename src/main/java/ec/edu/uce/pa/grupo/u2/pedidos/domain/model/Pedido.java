@@ -21,7 +21,7 @@ import jakarta.persistence.Table;
 
 @NamedNativeQueries({
     @NamedNativeQuery(name = "Pedido.buscarPorNumeroNamedNative", query = "SELECT * FROM pedidos p WHERE p.pedd_numero = :numero", resultClass = Pedido.class), 
-    @NamedNativeQuery(name = "Pedido.buscarPorProductoNamedNative", query = "SELECT* FROM pedidos p WHERE p.pedd_producto = :producto", resultClass = Pedido.class) 
+    @NamedNativeQuery(name = "Pedido.buscarPorProductoNamedNative", query = "SELECT * FROM pedidos p WHERE p.pedd_producto = :producto", resultClass = Pedido.class) 
 })
 
 @Entity //indica que va ser administrada por jakarta persistence API
@@ -30,7 +30,7 @@ public class Pedido {
 
     
     @Id 
-    @SequenceGenerator(name = "pedido_seq", sequenceName = "pedido  _seq_db", allocationSize = 1)
+    @SequenceGenerator(name = "pedido_seq", sequenceName = "pedido_seq_db", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "pedido_seq")
     @Column(name = "pedd_id") //nombre de la comluna d ela BDD
     private Integer id;

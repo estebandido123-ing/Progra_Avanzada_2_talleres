@@ -48,9 +48,9 @@ public class PedidoRepositoryImpl implements PedidoRepository {
   @Override
   public Optional<Pedido> readByNumber(String numero) {
     TypedQuery<Pedido> query = this.entityManager
-        .createQuery("SELECT p FROM Pedido p WHERE p.numero = : numeroVariable", Pedido.class);
+        .createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
     query.setParameter("numeroVariable", numero);
-    return Optional.ofNullable(query.getSingleResult());
+    return Optional.ofNullable(query.getSingleResultOrNull());
   }
 
   @Override
@@ -101,7 +101,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     }
     return Optional.ofNullable(pedido);
   }
-
+  
   // READ NAMED NATIVE QUERY
   @Override
   public Optional<Pedido> readByNumberNamedNative(String numero) {
@@ -177,7 +177,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     //Precio >= precio minimo
     if (precioMinimo != null) {
-    Predicate condicionPrecio = miBuilder.greaterThanOrEqualTo(entidad.get("precioMinimo"), precioMinimo);
+    Predicate condicionPrecio = miBuilder.greaterThanOrEqualTo(entidad.get("precio"), precioMinimo);
     condiciones.add(condicionPrecio);
     }
     
